@@ -19,7 +19,7 @@ The easiest way to start both MinIO and the backend:
 
 ```bash
 cd uqlab-streamlit
-./start-with-minio.sh
+./scripts/runners/start_with_minio.sh
 ```
 
 This script will:
@@ -116,7 +116,7 @@ STORAGE_BACKEND=filesystem
 
 ## Docker Compose Configuration
 
-The `docker-compose.yml` defines two services:
+The root `docker-compose.yml` defines two services:
 
 ### 1. MinIO Service
 
@@ -282,7 +282,7 @@ For a streamlined workflow:
 
 ```bash
 # Start everything
-./start-with-minio.sh
+./scripts/runners/start_with_minio.sh
 
 # Make changes - uvicorn auto-reloads
 

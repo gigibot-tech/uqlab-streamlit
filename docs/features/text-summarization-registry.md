@@ -18,7 +18,7 @@ jsonl. MLflow records that same file with ``log_input`` on the training run.
 | Image specs (unchanged) | `uqlab.data.dataset_registry` |
 | Import path | `uqlab.data.datasets.registry` |
 | Checkpoints and pair files | `annotated-news-summaries/outputs/` |
-| UI | **PrefSum** — `streamlit_app_prefsum.py` (`make run-prefsum`, port 8502) |
+| UI | **PrefSum** — `apps/prefsum_app.py` (`make run-prefsum`, port 8502) |
 
 Pair construction and DPO training stay in `annotated-news-summaries/features/`.
 PrefSum only reads them.

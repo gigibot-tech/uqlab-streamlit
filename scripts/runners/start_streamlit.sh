@@ -9,7 +9,7 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 VENV="$SCRIPT_DIR/.venv"
 FRONTEND_PORT="${FRONTEND_PORT:-8501}"
 
@@ -58,4 +58,4 @@ echo -e "${YELLOW}Press Ctrl+C to stop.${NC}"
 echo ""
 
 # python -m streamlit avoids broken #! shebangs if .venv was copied from elsewhere.
-exec "$PYTHON" -m streamlit run streamlit_app_progressive.py --server.port "${FRONTEND_PORT}"
+exec "$PYTHON" -m streamlit run "$SCRIPT_DIR/streamlit_app_progressive.py" --server.port "${FRONTEND_PORT}"
