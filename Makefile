@@ -84,7 +84,7 @@ run-frontend:
 
 run-prefsum:
 	@echo "🚀 Starting PrefSum on http://localhost:8502..."
-	PYTHONPATH=src uv run streamlit run streamlit_app_prefsum.py --server.port 8502
+	PYTHONPATH=src uv run streamlit run apps/prefsum_app.py --server.port 8502
 
 run-all:
 	@echo "🚀 Starting both backend and frontend..."
