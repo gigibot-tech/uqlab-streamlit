@@ -56,7 +56,7 @@ from uqlab_orchestrator.config.validation_config import (
 def _try_campaign_paper_plot(sweep_dir: Path, sweep_kind: str) -> None:
     """SAVE: paper three-line PNG + curves CSV at campaign end (if ≥2 runs)."""
     try:
-        from uqlab.evaluation.reporting.paper_benchmark_plot import persist_campaign_paper_plot
+        from uqlab_core.evaluation.reporting.paper_benchmark_plot import persist_campaign_paper_plot
 
         paths = persist_campaign_paper_plot(sweep_dir, sweep_kind=sweep_kind)
         print(f"   📈 Paper plot → {paths['png']}")
@@ -81,7 +81,7 @@ def run_experiment(
         config_path = Path(f.name)
 
     try:
-        from uqlab.runner.execute import run_from_yaml as pipeline_run
+        from uqlab_core.runner.execute import run_from_yaml as pipeline_run
 
         print(f"\n{'='*80}")
         print(f"Running: {experiment_name}")
@@ -190,7 +190,7 @@ def _merge_metrics_into_csv(
     sweep_kind: str,
 ) -> pd.DataFrame:
     """Merge many rows into ``metrics.csv`` (used by rebuild-only and end-of-sweep)."""
-    from uqlab.run_artifacts import append_metrics_row_to_csv
+    from uqlab_core.run_artifacts import append_metrics_row_to_csv
 
     if new_df is None or new_df.empty:
         if csv_path.is_file():
@@ -211,13 +211,13 @@ def _merge_metrics_into_csv(
 
 def extract_metrics_from_results(results_dir: Path) -> Dict:
     """Extract key metrics from one run folder (summary.json + results.pt)."""
-    from uqlab.run_artifacts import metrics_row_from_run
+    from uqlab_core.run_artifacts import metrics_row_from_run
 
     return metrics_row_from_run(Path(results_dir))
 
 
 def _print_run_metrics_summary(metrics: Dict) -> None:
-    from uqlab.run_artifacts import print_run_metrics_summary
+    from uqlab_core.run_artifacts import print_run_metrics_summary
 
     print_run_metrics_summary(metrics)
 
@@ -230,7 +230,7 @@ def _persist_experiment_metrics(
     sweep_kind: str,
 ) -> int:
     """Save per-run + sweep CSV rows immediately after each successful experiment."""
-    from uqlab.run_artifacts import append_metrics_row_to_csv, save_run_metrics_row_csv
+    from uqlab_core.run_artifacts import append_metrics_row_to_csv, save_run_metrics_row_csv
 
     save_run_metrics_row_csv(output_dir, metrics)
     n_rows = append_metrics_row_to_csv(metrics, metrics_csv, sweep_kind=sweep_kind)

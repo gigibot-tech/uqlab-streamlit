@@ -3,7 +3,7 @@ Minimal Uncertainty Quantification Experiment
 ==============================================
 
 This script shows the ESSENTIAL code for an UQ experiment.
-Compare this to run_fast_uncertainty_classification.py (800+ lines).
+Compare this to src/uqlab_core/cli/run_fast_uncertainty_classification.py (the canonical CLI runner).
 
 The difference:
 - This: ~80 lines of actual ML logic

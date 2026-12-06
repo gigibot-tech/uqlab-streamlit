@@ -82,7 +82,7 @@ evaluation:
     
     cmd = [
         "python",
-        "scripts/run_fast_uncertainty_classification.py",
+        "src/uqlab_core/cli/run_fast_uncertainty_classification.py",
         str(config_path),
         str(output_dir)
     ]

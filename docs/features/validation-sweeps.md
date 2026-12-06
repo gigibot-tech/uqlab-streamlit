@@ -17,7 +17,7 @@ Metrics come from [`signals/catalog.py`](../../src/uqlab_core/evaluation/signals
 
 - [`uqlab_orchestrator/config/validation_config.py`](../../src/uqlab_orchestrator/config/validation_config.py) — grid definitions
 - [`uqlab_orchestrator/run_spec.py`](../../src/uqlab_orchestrator/run_spec.py) — `generate_sweep_runs()`
-- [`scripts/runners/run_validation_experiments.py`](../../scripts/runners/run_validation_experiments.py) — CLI batch runner
+- [`src/uqlab_core/cli/run_validation_experiments.py`](../../src/uqlab_core/cli/run_validation_experiments.py) — CLI batch runner
 
 Global noise applies to loader-level label corruption; epistemic arm uses `under_supported_classes` + `under_train_per_class`.
 
