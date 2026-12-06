@@ -31,11 +31,14 @@ API documentation, endpoints, and schemas:
 
 ### 🚀 [Deployment](./deployment/)
 Deployment guides, CI/CD, and infrastructure:
-- *Coming soon*
+- [OpenShift Deployment](./deployment/oc-deployment.md) - Automated OpenShift deployment
+- [IBM Code Engine Deployment](./deployment/ce-deployment.md) - Serverless container deployment
 
 ### 💻 [Development](./development/)
 Development workflows and contributing guides:
-- *Coming soon*
+- [Local Development](./development/local-development.md) - Docker Compose local stack setup
+- [Maintenance](./development/maintenance.md) - Template maintenance and branch updates
+- [Release Notes](./development/release-notes.md) - Latest changes and release history
 
 ## 🔍 Quick Navigation
 
