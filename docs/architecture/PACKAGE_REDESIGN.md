@@ -94,7 +94,7 @@ Moved from `evaluation/pipeline/`: eval, config_view, eval_signal_config, recove
 |---------|-----------------|
 | Streamlit progressive | No — orchestrator → API → backend `DirectExecutor` → `runner.execute` |
 | Backend / Flask | Yes — in-process `run_from_yaml` |
-| CLI `scripts/runners/*` | Yes |
+| CLI `src/uqlab_core/cli/*` | Yes |
 | Notebooks (load mode) | No — `run_artifacts`, `evaluation.metrics`, signals |
 | Notebooks (run mode) | Yes — `run_from_python_config` |
 

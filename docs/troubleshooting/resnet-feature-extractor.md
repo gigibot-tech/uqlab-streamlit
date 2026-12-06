@@ -79,7 +79,7 @@ if mc_passes < 1:
 - **Error if 0**: Clear message explaining requirement
 
 ## Files Changed
-- ✅ [`scripts/run_fast_uncertainty_classification.py`](scripts/run_fast_uncertainty_classification.py)
+- ✅ [`src/uqlab_core/cli/run_fast_uncertainty_classification.py`](../../src/uqlab_core/cli/run_fast_uncertainty_classification.py)
   - Lines 707-715: MC Dropout validation
   - Lines 908-916: ResNet mode detection and switching
 
