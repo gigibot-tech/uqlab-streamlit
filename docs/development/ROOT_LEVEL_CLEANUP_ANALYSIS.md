@@ -1,169 +1,111 @@
 # Root Level Cleanup Analysis
 
-## Files at Root Level of `uqlab-streamlit/`
+> **Last updated:** 2026-12-06 (automation cleanup pass)
 
-### ✅ KEEP - Active/Important Files
+## Current root files
 
-#### Entry Points (KEEP)
-- `run_fast.py` - Main CLI entry point for experiments
-- `streamlit_app.py` - Main Streamlit dashboard
-- `streamlit_app_progressive.py` - Progressive disclosure Streamlit app
+Line counts for files at the repository root (`uqlab-streamlit/`):
 
-#### Configuration (KEEP)
-- `.env`, `.env.example` - Environment configuration
-- `.env.production`, `.env.production.example` - Production config
-- `docker-compose.yml` - Docker setup
-- `pyproject.toml` - Python project config
-- `pytest.ini` - Test configuration
-- `mypy.ini` - Type checking config
-- `.gitignore` - Git ignore rules
-- `.bobignore` - Bob ignore rules
-
-#### Documentation (KEEP - But could move to docs/)
-- `README.md` - Main project README
-- `AGENTS.md` - Agent documentation
-
-### ⚠️ ARCHIVE - Old/Redundant Files
-
-#### Old Documentation (MOVE TO archive/docs/)
-- `MLOPS_REFACTORED_STRUCTURE.md`
-- `MLOPS_REFACTORING_FINAL_STATUS.md`
-- `MLOPS_REFACTORING_IMPLEMENTATION_PLAN.md`
-- `MLOPS_REFACTORING_PROGRESS.md`
-- `COMPLETE_CODEBASE_CONSOLIDATION_PLAN.md`
-- `CODEBASE_CONSOLIDATION_COMPLETE.md`
-- `CONSOLIDATION_COMPLETE.md`
-- `FINAL_CONSOLIDATION_PLAN.md`
-- `UI_COMPONENTS_CONSOLIDATION_PLAN.md`
-- `STREAMLIT_REDESIGN_PLAN.md`
-- `STREAMLIT_PROGRESSIVE_UX_SPEC.md`
-- `EXPERIMENT_TRACKER_INTEGRATION_PLAN.md`
-- `DEPENDENCY_ANALYSIS_README.md`
-
-#### Utility Scripts (MOVE TO scripts/utils/)
-- `analyze_dependencies.py`
-- `dependency_visualizer.py`
-- `visualize_7x2_structure.py`
-- `run_dependency_analysis.sh`
-
-#### Old/Duplicate Files (DELETE or ARCHIVE)
-- `ui_components_old.py` - Old backup
-- `ui_components_backup_20260604_205217.tar.gz` - Backup archive
-- `uncertainty_visualization_demo copy.ipynb` - Duplicate notebook
-- `watsonx_deployment_experiment copy.ipynb` - Duplicate notebook
-
-#### Consolidation Scripts (MOVE TO archive/scripts/)
-- `consolidate_codebase.sh` - Already executed
-- `rename_to_uqlab.sh` - Will be executed once
-
-### 📊 MOVE - Notebooks (to notebooks/)
-- `resnet_baseline_experiment.ipynb`
-- `uncertainty_visualization_demo.ipynb`
-- `uncertainty_viz_3class.ipynb`
-- `watsonx_deployment_experiment.ipynb`
-
-### 🔧 KEEP - Utility Scripts (But could move to scripts/)
-- `run_streamlit.sh`
-- `run_streamlit_modular.sh`
-- `test_api.sh`
-
-### 📄 KEEP - Reference Documents
-- `2408.12175v3.pdf` - Research paper
-- `three_axioms_demonstration.png` - Diagram
-- `CONFIG_AND_IMPORTS_STATUS.md` - Current status
-- `RENAME_TO_UQLAB.md` - Rename plan
-
-## Recommended Actions
-
-### Phase 1: Archive Old Documentation
-```bash
-mkdir -p archive/old_docs
-mv MLOPS_*.md archive/old_docs/
-mv COMPLETE_CODEBASE_*.md archive/old_docs/
-mv CODEBASE_CONSOLIDATION_*.md archive/old_docs/
-mv CONSOLIDATION_*.md archive/old_docs/
-mv FINAL_CONSOLIDATION_*.md archive/old_docs/
-mv UI_COMPONENTS_*.md archive/old_docs/
-mv STREAMLIT_REDESIGN_*.md archive/old_docs/
-mv STREAMLIT_PROGRESSIVE_*.md archive/old_docs/
-mv EXPERIMENT_TRACKER_*.md archive/old_docs/
-mv DEPENDENCY_ANALYSIS_*.md archive/old_docs/
+```text
+ 73730 ./2408.12175v3.pdf
+   416 ./ARCHITECTURE_IMPROVEMENT_PROPOSAL.md
+    14 ./.bobignore
+   498 ./COMPLETE_SYSTEM_FLOW.md
+ 21419 ./dependencies.json
+    44 ./docker-compose.yml
+    13 ./.DS_Store
+    29 ./.env.example
+    68 ./.env.production.example
+   150 ./.gitignore
+   118 ./.gitignore_parent
+     3 ./.gitmodules
+   491 ./IMPORT_GUIDE.md
+   124 ./Makefile
+    80 ./mypy.ini
+     6 ./package-lock.json
+   116 ./pyproject.toml
+    46 ./pytest.ini
+     1 ./.python-version
+   366 ./README.md
+    17 ./.ruffignore
+    61 ./start.sh
+    88 ./start-with-minio.sh
+    34 ./streamlit_app_prefsum.py
+   372 ./streamlit_app_progressive.py
+    10 ./streamlit_requirements.txt
+  3830 ./three_axioms_demonstration.png
+  4626 ./uv.lock
 ```
 
-### Phase 2: Move Notebooks
-```bash
-# Already have notebooks/ directory
-mv resnet_baseline_experiment.ipynb notebooks/
-mv uncertainty_visualization_demo.ipynb notebooks/
-mv uncertainty_viz_3class.ipynb notebooks/
-mv watsonx_deployment_experiment.ipynb notebooks/
-```
+## Classification
 
-### Phase 3: Move Utility Scripts
-```bash
-mkdir -p scripts/utils
-mv analyze_dependencies.py scripts/utils/
-mv dependency_visualizer.py scripts/utils/
-mv visualize_7x2_structure.py scripts/utils/
-mv run_dependency_analysis.sh scripts/utils/
-```
+### Keep at root (essential entry points / config)
 
-### Phase 4: Delete Duplicates/Old Files
-```bash
-rm "uncertainty_visualization_demo copy.ipynb"
-rm "watsonx_deployment_experiment copy.ipynb"
-rm ui_components_old.py
-rm ui_components_backup_20260604_205217.tar.gz
-```
+| File | LoC | Reason |
+|------|-----|--------|
+| `streamlit_app_progressive.py` | 372 | Main Streamlit entry point (`make run-frontend`) |
+| `streamlit_app_prefsum.py` | 34 | Additional Streamlit entry point (`make run-prefsum`) |
+| `start.sh` | 61 | Convenience launcher for the progressive app |
+| `start-with-minio.sh` | 88 | MinIO + uvicorn startup orchestrator |
+| `docker-compose.yml` | 44 | Docker / MinIO service definition |
+| `pyproject.toml` | 116 | Python project metadata |
+| `pytest.ini` | 46 | Test configuration |
+| `mypy.ini` | 80 | Type-checking configuration |
+| `.env.example` / `.env.production.example` | 29 / 68 | Environment templates (kept at root by convention) |
+| `.gitignore` / `.gitignore_parent` | 150 / 118 | Git ignore rules |
+| `.gitmodules` | 3 | Git submodule configuration |
+| `.bobignore` | 14 | Bob ignore rules |
+| `.ruffignore` | 17 | Ruff ignore rules |
+| `.python-version` | 1 | Python version pin |
+| `Makefile` | 124 | Primary task runner |
+| `README.md` | 366 | Project landing page |
+| `package-lock.json` | 6 | NPM lockfile (kept if npm tooling is used) |
+| `uv.lock` | 4626 | UV dependency lockfile |
+| `streamlit_requirements.txt` | 10 | Used by deployment scripts and docs |
+| `2408.12175v3.pdf` | n/a | Reference paper |
+| `three_axioms_demonstration.png` | n/a | Reference diagram |
+| `dependencies.json` | 21,419 | Large generated dependency inventory |
 
-### Phase 5: Archive Consolidation Scripts
-```bash
-mkdir -p archive/consolidation_scripts
-mv consolidate_codebase.sh archive/consolidation_scripts/
-# Keep rename_to_uqlab.sh until rename is complete
-```
+### Moved in this cleanup pass
 
-### Phase 6: Move Shell Scripts (Optional)
-```bash
-mkdir -p scripts/shell
-mv run_streamlit.sh scripts/shell/
-mv run_streamlit_modular.sh scripts/shell/
-mv test_api.sh scripts/shell/
-```
+Files **<= 300 LoC** that were relocated:
 
-## Final Root Level Structure
+| File | LoC | Moved to |
+|------|-----|----------|
+| `analyze_md_files.py` | 63 | `scripts/utils/analyze_md_files.py` |
+| `organize_root_scripts.sh` | 57 | `scripts/maintenance/organize_root_scripts.sh` |
+| `analysis_results.txt` | 132 | `docs/archive/analysis_results.txt` |
+| `START_HERE.md` | 97 | `docs/START_HERE.md` |
+| `ARCHITECTURE_CLARIFICATION.md` | 171 | `docs/ARCHITECTURE_CLARIFICATION.md` |
+| `EXECUTION_FLOW_AND_CONFIG_GUIDE.md` | 229 | `docs/EXECUTION_FLOW_AND_CONFIG_GUIDE.md` |
+| `DEPENDENCY_ANALYSIS_AND_FINAL_RECOMMENDATION.md` | 234 | `docs/DEPENDENCY_ANALYSIS_AND_FINAL_RECOMMENDATION.md` |
+| `TERMINOLOGY_CLARIFICATION.md` | 274 | `docs/TERMINOLOGY_CLARIFICATION.md` |
+| `PACKAGE_REORGANIZATION_PROPOSAL.md` | 295 | `docs/PACKAGE_REORGANIZATION_PROPOSAL.md` |
+| `FINAL_ARCHITECTURE_DECISION.md` | 299 | `docs/FINAL_ARCHITECTURE_DECISION.md` |
 
-After cleanup, root should only have:
-```
-uqlab-streamlit/
-├── .env, .env.example          # Config
-├── .gitignore, .bobignore      # Git/Bob config
-├── docker-compose.yml          # Docker
-├── pyproject.toml              # Python project
-├── pytest.ini, mypy.ini        # Testing/typing
-├── README.md, AGENTS.md        # Main docs
-├── run_fast.py                 # Main entry point
-├── streamlit_app.py            # Streamlit entry
-├── streamlit_app_progressive.py # Progressive Streamlit
-├── 2408.12175v3.pdf            # Reference paper
-├── three_axioms_demonstration.png # Diagram
-├── CONFIG_AND_IMPORTS_STATUS.md # Current status
-├── RENAME_TO_UQLAB.md          # Rename plan
-├── archive/                    # Old files
-├── backend/                    # FastAPI backend
-├── configs/                    # YAML configs
-├── docs/                       # Documentation
-├── frontend/                   # React frontend
-├── notebooks/                  # Jupyter notebooks
-├── scripts/                    # Utility scripts
-├── src/                        # Main source code
-│   └── uqlab/                  # Main package
-└── tests/                      # Test files
-```
+Link updates made so references remain valid:
+- `README.md` → `docs/EXECUTION_FLOW_AND_CONFIG_GUIDE.md`, `docs/ARCHITECTURE_CLARIFICATION.md`, `docs/START_HERE.md`
+- `COMPLETE_SYSTEM_FLOW.md` → `docs/ARCHITECTURE_CLARIFICATION.md`
+- `docs/features/workflow-config.md` → `../START_HERE.md`
+- `docs/validation/HYPOTHESIS_VERIFICATION_RESULTS.md` → `../archive/analysis_results.txt`
+
+### Still at root but candidates for future moves
+
+These files are also documentation but are currently **> 300 LoC**:
+
+| File | LoC | Proposed target |
+|------|-----|-----------------|
+| `COMPLETE_SYSTEM_FLOW.md` | 498 | `docs/COMPLETE_SYSTEM_FLOW.md` |
+| `IMPORT_GUIDE.md` | 491 | `docs/IMPORT_GUIDE.md` |
+| `ARCHITECTURE_IMPROVEMENT_PROPOSAL.md` | 416 | `docs/ARCHITECTURE_IMPROVEMENT_PROPOSAL.md` |
+
+Moving them would require updating the references in:
+- `docs/architecture/classification-package-redirect.md` (`IMPORT_GUIDE.md`)
+- `docs/archive/CODEBASE_STRUCTURE_AUDIT.md` (`IMPORT_GUIDE.md`)
 
 ## Benefits
 
-✅ **Cleaner root** - Only essential files  
-✅ **Better organization** - Files in appropriate folders  
-✅ **Easier navigation** - Less clutter  
-✅ **Preserved history** - Old files archived, not deleted  
+- Cleaner root directory with only runtime entry points, config, and lockfiles.
+- Small utility scripts live with other scripts.
+- Small guide docs are grouped under `docs/`.
+- Git history preserved via `git mv`.
