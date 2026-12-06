@@ -1,8 +1,21 @@
+import argparse
 import os
 from collections import defaultdict
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+parser = argparse.ArgumentParser(description="Categorize markdown files in a directory.")
+parser.add_argument(
+    "--directory",
+    "-d",
+    default=str(PROJECT_ROOT),
+    help="Directory to scan (default: project root).",
+)
+args = parser.parse_args()
 
 # Get all .md files
-md_files = [f for f in os.listdir('.') if f.endswith('.md')]
+md_files = [f for f in os.listdir(args.directory) if f.endswith('.md')]
 
 # Define categories based on keywords
 categories = {
