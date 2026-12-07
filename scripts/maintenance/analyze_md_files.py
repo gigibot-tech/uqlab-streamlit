@@ -1,8 +1,10 @@
 import os
 from collections import defaultdict
+from pathlib import Path
 
-# Get all .md files
-md_files = [f for f in os.listdir('.') if f.endswith('.md')]
+# Get all .md files under the project root
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+md_files = [p.relative_to(PROJECT_ROOT) for p in PROJECT_ROOT.rglob('*.md')]
 
 # Define categories based on keywords
 categories = {
@@ -23,6 +25,7 @@ categorized = defaultdict(list)
 uncategorized = []
 
 for file in sorted(md_files):
+    file = str(file)
     file_upper = file.upper()
     matched = False
     
