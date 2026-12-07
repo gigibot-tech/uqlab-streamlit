@@ -3,6 +3,9 @@
 
 set -e
 
+# Run from the repository root regardless of where the script is invoked.
+cd "$(git rev-parse --show-toplevel 2>/dev/null || dirname "$0")" 2>/dev/null || true
+
 echo "🗂️  Organizing root-level scripts..."
 
 # Create scripts directory if it doesn't exist
