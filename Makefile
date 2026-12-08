@@ -25,6 +25,7 @@ help:
 	@echo "  make run-backend  - Start FastAPI backend (port 8000)"
 	@echo "  make run-frontend - Start Streamlit frontend (port 8501)"
 	@echo "  make run-prefsum  - Start PrefSum summarization app (port 8502)"
+	@echo "  make run-prefsum-simple - PrefSum simple: split → dims → train → eval (8503)"
 	@echo "  make run-all      - Start both backend and frontend"
 	@echo ""
 	@echo "Cleanup:"
@@ -85,6 +86,10 @@ run-frontend:
 run-prefsum:
 	@echo "🚀 Starting PrefSum on http://localhost:8502..."
 	PYTHONPATH=src uv run streamlit run streamlit_app_prefsum.py --server.port 8502
+
+run-prefsum-simple:
+	@echo "🚀 Starting PrefSum simple on http://localhost:8503..."
+	PYTHONPATH=src uv run streamlit run streamlit_app_prefsum_simple.py --server.port 8503
 
 run-all:
 	@echo "🚀 Starting both backend and frontend..."
