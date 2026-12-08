@@ -69,14 +69,14 @@ python train_with_hydra.py experiment=fast_pilot training.epochs=10
 ## Config Structure
 
 ```
-configs/
+src/uqlab_core/configs/
 ├── experiment/
 │   ├── default.yaml       # Default configuration
 │   └── fast_pilot.yaml    # Quick testing config
 └── config.yaml            # (optional) Main config
 ```
 
-### Default Config (`configs/experiment/default.yaml`)
+### Default Config (`src/uqlab_core/configs/experiment/default.yaml`)
 
 ```yaml
 seed: 42
@@ -105,7 +105,7 @@ evaluation:
   top_k: 10
 ```
 
-### Fast Pilot Config (`configs/experiment/fast_pilot.yaml`)
+### Fast Pilot Config (`src/uqlab_core/configs/experiment/fast_pilot.yaml`)
 
 ```yaml
 defaults:
@@ -164,7 +164,7 @@ outputs/
 Create config groups for different scenarios:
 
 ```
-configs/
+src/uqlab_core/configs/
 ├── experiment/
 │   ├── default.yaml
 │   ├── fast_pilot.yaml
