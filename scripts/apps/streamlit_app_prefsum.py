@@ -8,7 +8,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-_PROJECT_ROOT = Path(__file__).resolve().parent
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 _SRC = _PROJECT_ROOT / "src"
 for _path in (_SRC, _PROJECT_ROOT):
     _entry = str(_path)
