@@ -2,7 +2,7 @@
 Progressive Disclosure Streamlit App for Uncertainty Quantification.
 
 Classification wizard (Steps 1–5). Preference-pair summarization is a separate
-app: ``streamlit_app_prefsum.py`` (PrefSum).
+app: ``scripts/runners/streamlit_app_prefsum.py`` (PrefSum).
 """
 
 from __future__ import annotations
@@ -332,7 +332,7 @@ def main() -> None:
         st.title("🔬 Uncertainty Quantification Experiment Builder")
         st.caption(
             "Classification Steps 1–5. For preference-pair summarization, run "
-            "``streamlit run streamlit_app_prefsum.py`` (PrefSum)."
+            "``streamlit run scripts/runners/streamlit_app_prefsum.py`` (PrefSum)."
         )
 
     with st.sidebar:
@@ -364,7 +364,7 @@ def main() -> None:
         st.error(
             "Classification Experiment builder needs the full `uqlab_orchestrator` "
             f"package ({exc}). Preference pairs live in PrefSum: "
-            "`streamlit run streamlit_app_prefsum.py`."
+            "`streamlit run scripts/runners/streamlit_app_prefsum.py`."
         )
 
 
