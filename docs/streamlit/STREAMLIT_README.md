@@ -37,15 +37,11 @@ The dashboard will open automatically at http://localhost:8501
 ### Option 2: Manual Setup
 
 ```bash
-# Create virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
-
-# Install dependencies
-pip install -r streamlit_requirements.txt
+# Sync dependencies with uv
+uv sync
 
 # Run Streamlit
-streamlit run streamlit_app.py
+uv run streamlit run streamlit_app_progressive.py
 ```
 
 ## Configuration

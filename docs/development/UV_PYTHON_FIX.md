@@ -30,14 +30,11 @@ source .venv/bin/activate
 ```bash
 cd uqlab-streamlit
 
-# Install backend dependencies
+# Sync workspace dependencies
+uv sync
+
+# Install backend server dependencies (still managed via requirements.txt)
 uv pip install -r backend/requirements.txt
-
-# Install streamlit dependencies
-uv pip install -r streamlit_requirements.txt
-
-# Install project in editable mode
-uv pip install -e .
 ```
 
 ### Step 4: Start Backend
@@ -74,9 +71,8 @@ uv venv --python 3.12
 # Install dependencies
 source .venv/bin/activate
 cd uqlab-streamlit
+uv sync
 uv pip install -r backend/requirements.txt
-uv pip install -r streamlit_requirements.txt
-uv pip install -e .
 ```
 
 ---
@@ -114,7 +110,7 @@ Should start without the SQLAlchemy error.
 ## One-Line Fix
 
 ```bash
-cd /Users/andrearachetta/Documents/old_pilots && rm -rf .venv && uv venv --python 3.12 && source .venv/bin/activate && cd uqlab-streamlit && uv pip install -r backend/requirements.txt && uv pip install -r streamlit_requirements.txt && uv pip install -e .
+cd /Users/andrearachetta/Documents/old_pilots && rm -rf .venv && uv venv --python 3.12 && source .venv/bin/activate && cd uqlab-streamlit && uv sync && uv pip install -r backend/requirements.txt
 ```
 
 Then start backend:
@@ -145,7 +141,6 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```bash
 # Try with pip instead
 pip install -r backend/requirements.txt
-pip install -r streamlit_requirements.txt
 pip install -e .
 ```
 

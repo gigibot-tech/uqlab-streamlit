@@ -99,8 +99,8 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 # Install UQLab core
 pip install -e src/uqlab
 
-# Install Streamlit requirements
-pip install -r streamlit_requirements.txt
+# Sync workspace dependencies
+uv sync
 
 # Install backend requirements (if running locally)
 pip install -r backend/requirements.txt
