@@ -3,7 +3,10 @@
 
 set -e
 
-echo "🗂️  Organizing root-level scripts..."
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$REPO_ROOT"
+
+echo "🗂️  Organizing root-level scripts in $REPO_ROOT..."
 
 # Create scripts directory if it doesn't exist
 mkdir -p scripts/maintenance
