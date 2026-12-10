@@ -1,6 +1,7 @@
 # Deprecated — use uv from the repo root instead:
 #   uv sync
-#   ./start.sh
+#   make run-frontend
+#   (legacy helper: scripts/deployment/start_streamlit.sh)
 #
 # Installs uqlab[ui] from the workspace (torch, streamlit, sklearn, …) plus scipy/kaleido.
 
