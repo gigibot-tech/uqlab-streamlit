@@ -90,7 +90,7 @@ The logical consistency validation ensures that:
 
 ### Supporting Scripts
 - **`build_consistency_notebook.py`**: Script to generate the notebook programmatically
-- **`generate_consistency_notebook.py`**: Alternative generation script (deprecated)
+- **`src/uqlab_core/evaluation/validation_functions.py`**: Reusable validation helpers (moved from this directory)
 
 ### Input Data
 The notebook loads results from:
