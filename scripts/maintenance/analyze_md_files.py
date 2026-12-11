@@ -1,8 +1,10 @@
 import os
 from collections import defaultdict
+from pathlib import Path
 
-# Get all .md files
-md_files = [f for f in os.listdir('.') if f.endswith('.md')]
+# Get all .md files from the repository root
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+md_files = [f for f in os.listdir(_REPO_ROOT) if f.endswith('.md')]
 
 # Define categories based on keywords
 categories = {
