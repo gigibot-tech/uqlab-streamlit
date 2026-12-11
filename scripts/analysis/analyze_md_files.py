@@ -1,8 +1,15 @@
 import os
+import sys
 from collections import defaultdict
+from pathlib import Path
+
+# Resolve target directory; default to repo root relative to this script
+SCRIPT_DIR = Path(__file__).resolve().parent
+DEFAULT_ROOT = SCRIPT_DIR.parents[2]
+target_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_ROOT
 
 # Get all .md files
-md_files = [f for f in os.listdir('.') if f.endswith('.md')]
+md_files = [f for f in os.listdir(target_dir) if f.endswith('.md')]
 
 # Define categories based on keywords
 categories = {
