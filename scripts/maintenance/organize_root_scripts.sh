@@ -3,12 +3,17 @@
 
 set -e
 
+# Run from the repository root so relative paths remain valid regardless of
+# where this script is invoked from.
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
 echo "🗂️  Organizing root-level scripts..."
 
 # Create scripts directory if it doesn't exist
 mkdir -p scripts/maintenance
 mkdir -p scripts/fixes
 mkdir -p scripts/diagnostics
+mkdir -p scripts/analysis
 
 # Move test scripts to tests/
 echo "📝 Moving test scripts to tests/..."
@@ -41,6 +46,10 @@ mv remove_walaris_references.py scripts/maintenance/ 2>/dev/null || true
 mv update_imports.py scripts/fixes/ 2>/dev/null || true
 mv consolidate_uq_classification.py scripts/maintenance/ 2>/dev/null || true
 
+# Move analysis scripts to scripts/analysis/
+echo "📊 Moving analysis scripts to scripts/analysis/..."
+mv analyze_md_files.py scripts/analysis/ 2>/dev/null || true
+
 # Move run_fast.py to scripts/
 echo "🚀 Moving execution scripts to scripts/..."
 mv run_fast.py scripts/ 2>/dev/null || true
@@ -52,6 +61,7 @@ echo "  - Test scripts → tests/"
 echo "  - Shell scripts → scripts/ and scripts/maintenance/"
 echo "  - Fix scripts → scripts/fixes/"
 echo "  - Diagnostic scripts → scripts/diagnostics/"
+echo "  - Analysis scripts → scripts/analysis/"
 echo "  - Maintenance scripts → scripts/maintenance/"
 
 # Made with Bob
