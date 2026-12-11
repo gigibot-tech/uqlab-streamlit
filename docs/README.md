@@ -14,6 +14,11 @@ System design, patterns, and technical decisions:
 - **[UQLab flow](./UQLAB_FLOW.md)** — canonical: experiments, fit/predict, signal_table, disentanglement
 - [uq-flow.md](./architecture/uq-flow.md) — redirect only
 - [MinIO Storage Implementation](./architecture/minio-storage.md) - Object storage architecture
+- [Architecture Clarification](./architecture/ARCHITECTURE_CLARIFICATION.md) - Package boundaries and responsibilities
+- [Architecture Improvement Proposal](./architecture/ARCHITECTURE_IMPROVEMENT_PROPOSAL.md) - Proposed architecture improvements
+- [Complete System Flow](./architecture/COMPLETE_SYSTEM_FLOW.md) - End-to-end flow from UI to evaluation
+- [Final Architecture Decision](./architecture/FINAL_ARCHITECTURE_DECISION.md) - Finalized architecture decisions
+- [Terminology Clarification](./architecture/TERMINOLOGY_CLARIFICATION.md) - Runners vs runner terminology
 
 ### ✨ [Features](./features/)
 Feature documentation and user guides:
@@ -33,9 +38,15 @@ API documentation, endpoints, and schemas:
 Deployment guides, CI/CD, and infrastructure:
 - *Coming soon*
 
+### 🔄 [Migration](./migration/)
+Migration guides, reorganization proposals, and import maps:
+- [Package Reorganization Proposal](./migration/PACKAGE_REORGANIZATION_PROPOSAL.md) - Restructuring the package layout
+- [Import Guide](./migration/IMPORT_GUIDE.md) - Import paths and shims after the package reorganization
+
 ### 💻 [Development](./development/)
 Development workflows and contributing guides:
-- *Coming soon*
+- [Execution Flow and Config Guide](./development/EXECUTION_FLOW_AND_CONFIG_GUIDE.md) - Run commands and folder map
+- [Dependency Analysis and Recommendation](./development/DEPENDENCY_ANALYSIS_AND_FINAL_RECOMMENDATION.md) - Dependency audit and cleanup proposal
 
 ## 🔍 Quick Navigation
 
@@ -44,6 +55,19 @@ Development workflows and contributing guides:
 **Storage & Infrastructure**
 - [MinIO Setup](./setup/minio.md)
 - [MinIO Implementation](./architecture/minio-storage.md)
+
+**Architecture & Design**
+- [Architecture Clarification](./architecture/ARCHITECTURE_CLARIFICATION.md)
+- [Architecture Improvement Proposal](./architecture/ARCHITECTURE_IMPROVEMENT_PROPOSAL.md)
+- [Complete System Flow](./architecture/COMPLETE_SYSTEM_FLOW.md)
+- [Final Architecture Decision](./architecture/FINAL_ARCHITECTURE_DECISION.md)
+- [Terminology Clarification](./architecture/TERMINOLOGY_CLARIFICATION.md)
+
+**Development & Migration**
+- [Execution Flow and Config Guide](./development/EXECUTION_FLOW_AND_CONFIG_GUIDE.md)
+- [Dependency Analysis and Recommendation](./development/DEPENDENCY_ANALYSIS_AND_FINAL_RECOMMENDATION.md)
+- [Import Guide](./migration/IMPORT_GUIDE.md)
+- [Package Reorganization Proposal](./migration/PACKAGE_REORGANIZATION_PROPOSAL.md)
 
 **Machine Learning**
 - [ResNet Feature Extractor Fix](./troubleshooting/resnet-feature-extractor.md)
@@ -65,6 +89,15 @@ Development workflows and contributing guides:
 5. [MinIO Implementation](./architecture/minio-storage.md)
 6. [MinIO Setup](./setup/minio.md)
 7. [UV & Ruff Setup](./setup/uv-ruff.md)
+8. [Architecture Clarification](./architecture/ARCHITECTURE_CLARIFICATION.md)
+9. [Architecture Improvement Proposal](./architecture/ARCHITECTURE_IMPROVEMENT_PROPOSAL.md)
+10. [Complete System Flow](./architecture/COMPLETE_SYSTEM_FLOW.md)
+11. [Final Architecture Decision](./architecture/FINAL_ARCHITECTURE_DECISION.md)
+12. [Terminology Clarification](./architecture/TERMINOLOGY_CLARIFICATION.md)
+13. [Execution Flow and Config Guide](./development/EXECUTION_FLOW_AND_CONFIG_GUIDE.md)
+14. [Dependency Analysis and Recommendation](./development/DEPENDENCY_ANALYSIS_AND_FINAL_RECOMMENDATION.md)
+15. [Import Guide](./migration/IMPORT_GUIDE.md)
+16. [Package Reorganization Proposal](./migration/PACKAGE_REORGANIZATION_PROPOSAL.md)
 
 ## 📝 Documentation Guidelines
 
@@ -80,6 +113,7 @@ When adding new documentation:
    - `api/` - API reference
    - `deployment/` - Deployment and infrastructure
    - `development/` - Development workflows
+   - `migration/` - Migration guides and import maps
 
 2. **Follow naming conventions**:
    - Use lowercase with hyphens: `my-feature.md`
