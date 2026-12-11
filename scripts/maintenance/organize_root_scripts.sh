@@ -3,6 +3,9 @@
 
 set -e
 
+# Ensure we run from the repository root
+cd "$(dirname "$0")/../.."
+
 echo "🗂️  Organizing root-level scripts..."
 
 # Create scripts directory if it doesn't exist
