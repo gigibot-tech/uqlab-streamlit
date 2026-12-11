@@ -6,6 +6,9 @@
 
 set -e
 
+# Move to project root so docker-compose finds docker-compose.yml
+cd "$(dirname "$0")/../.."
+
 # Colors for output
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
