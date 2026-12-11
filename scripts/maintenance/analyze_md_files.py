@@ -1,8 +1,13 @@
 import os
 from collections import defaultdict
+from pathlib import Path
+
+# Resolve project root relative to this script (scripts/maintenance/)
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent.parent
 
 # Get all .md files
-md_files = [f for f in os.listdir('.') if f.endswith('.md')]
+md_files = [f for f in os.listdir(PROJECT_ROOT) if f.endswith('.md')]
 
 # Define categories based on keywords
 categories = {
